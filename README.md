@@ -18,6 +18,8 @@ Fast, clean, and familiar downloads — no Electron, no account, no compromises.
 
 ![Fluxora main window](docs/screenshots/main-window.jpg)
 
+See the [keyboard shortcuts reference](docs/keyboard-shortcuts.md) for menu, sidebar filter, and sheet shortcuts.
+
 ## Features
 
 - Native SwiftUI interface designed for macOS

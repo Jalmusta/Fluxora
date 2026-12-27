@@ -4,46 +4,46 @@ This FAQ covers common questions about Fluxora, a native macOS download manager 
 
 ## Which macOS version do I need?
 
-Fluxora requires macOS 26 Tahoe on Apple silicon. Intel Macs are not supported. Check the README for the current release and installation notes before reporting a launch problem.
+Fluxora requires macOS 14 Sonoma or later. Check the README for the current release and installation notes before reporting a launch problem.
 
 ## How do I install Fluxora?
 
-Download the `.zip` from GitHub Releases, extract it, and move Fluxora to Applications. If macOS blocks the first launch, right-click Fluxora and choose Open, and follow the Gatekeeper note in the README.
+Download the `.zip` from GitHub Releases, verify its SHA-256 checksum, unzip it, and move Fluxora to Applications. If macOS blocks the first launch, follow the Gatekeeper note in the README.
 
 ## Can I download files with a command line tool instead?
 
-No. There is no command line tool. Use the Fluxora app to add and manage downloads.
+Yes. Use `FluxoraCLI download <url> [--to <dir>] [--segments <n>]`. There is no rate limit option.
 
 ## Can downloads continue after I quit the app?
 
-Downloads are interrupted when you quit the app and do not continue automatically. After relaunching Fluxora, resume them manually from the app when the server supports resume.
+Fluxora saves download state locally and restores the queue on the next launch. Paused and interrupted downloads can be resumed from the app when the server supports resume.
 
 ## Where are downloaded files and settings stored?
 
-Files go to the download folder you choose. Settings and download state are stored in state.json in the app container, as described in the README privacy section.
+Files go to the download folder you choose. The app database is stored at `~/Library/Application Support/Fluxora/fluxora.sqlite3`, and partial downloads use the `.fluxora-partial` suffix, as described in the README privacy section.
 
 ## How do I get support?
 
-Search existing issues first. Use the issue templates when you open a new issue, and include your macOS version, Fluxora version, the type of link or file involved, and the exact error text. Remove private URLs, tokens and personal file names before posting.
+Search existing issues first. When you open a new issue, include your macOS version, Fluxora version, the type of link or file involved, and the exact error text. Remove private URLs, tokens and personal file names before posting.
 
 ## Troubleshooting
 
 ### A download is slow or stops partway
 
-Try reducing the number of segments in Settings (1 to 32 segments), check whether the server limits speed per connection, and test the same link in a browser. Note whether the problem affects one host or every download.
+Try fewer parallel connections, check whether the server limits speed per connection, and test the same link in a browser. Note whether the problem affects one host or every download.
 
 ### A download cannot resume
 
-Some servers do not support range requests, and some links expire. Use Resume rather than restarting, because restarting may overwrite the partial file. If Resume fails, remove the download and add it again, and include the server response in your report.
+Some servers do not support range requests, and some links expire. Start a fresh download from a new link if resume fails repeatedly, and include the server response in your report.
 
 ### A magnet link or torrent does not start
 
-Paste the magnet link into Add Download, check that peer discovery is not blocked by your network, and try a torrent with active seeders.
+Add magnet links in the app. If a torrent does not start, first check that aria2 is installed (`brew install aria2`). Seeding is off, and peer discovery may be blocked by your network, so also try a torrent with active seeders.
 
 ### A video download fails
 
-yt-dlp is bundled with Fluxora, so there is nothing to install separately. Update Fluxora to the latest release, retry with a public video, and include the yt-dlp log and error output in a bug report.
+Video downloads need both ffmpeg and yt-dlp in /opt/homebrew/bin, /usr/local/bin or /usr/bin. Your shell PATH is ignored. Install them with Homebrew, then retry with a public video and include the error output in a bug report.
 
-### Is there a browser extension?
+### The browser extension does not send downloads to Fluxora
 
-Not yet. A browser extension is planned but has not shipped. For now, copy the download link and paste it into Add Download in Fluxora.
+The extension uses the fluxora:// URL scheme and is loaded unpacked. If a download does not arrive, check that the extension is enabled and confirm the download on the confirmation sheet in Fluxora.

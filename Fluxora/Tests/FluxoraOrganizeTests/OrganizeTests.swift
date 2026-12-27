@@ -42,6 +42,16 @@ struct CategorizerTests {
             forExtension: "") == .other)
     }
 
+    @Test(arguments: [
+        ("photo.JpG", DownloadCategory.images),
+        (".hidden", DownloadCategory.other),
+        (".hidden.pdf", DownloadCategory.documents),
+        ("report.", DownloadCategory.other),
+    ])
+    func filenameExtensionEdges(filename: String, expected: DownloadCategory) {
+        #expect(DownloadCategorizer.category(forFilename: filename) == expected)
+    }
+
     @Test func urlAndDestination() {
         let url = URL(
             string: "https://example.com/a/b/report.pdf?x=1"

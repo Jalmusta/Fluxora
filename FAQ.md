@@ -20,7 +20,7 @@ Fluxora saves download state locally and restores the queue on the next launch. 
 
 ## Where are downloaded files and settings stored?
 
-Files go to the download folder you choose. The app database is stored at `~/Library/Application Support/Fluxora/fluxora.sqlite3`, and partial downloads use the `.fluxora-partial` suffix, as described in the README privacy section.
+Files go to the download folder you choose. The app database is stored at `~/Library/Application Support/Fluxora/fluxora.sqlite3`, and partial downloads use the `.fluxora-partial` suffix.
 
 ## How do I get support?
 
